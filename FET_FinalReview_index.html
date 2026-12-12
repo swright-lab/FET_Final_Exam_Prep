@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Foundations of Engineering &amp; Technology — Semester 1 Interactive Study Primer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Bauhaus surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Semantic */
+      --positive: #137333;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+
+      /* Focus */
+      --focus: #0055ff;
+
+      /* Type scale (Narrative pushed for Bauhaus display impact) */
+      --display-size: clamp(2.75rem, 1.5rem + 4.8vw, 5.25rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-md);
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .lead {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+    }
+
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bauhaus Kicker & Section Openings */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .section-open {
+      border-top: var(--space-sm) solid var(--accent, var(--primary));
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .accent-red { --accent: var(--secondary); }
+    .accent-blue { --accent: var(--tertiary); }
+    .accent-yellow { --accent: var(--primary-container); }
+    .accent-black { --accent: var(--primary); }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-xl);
+    }
+
+    /* Bauhaus Blocks & Cards */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block--paper {
+      background: var(--background);
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block--blue h3,
+    .block--blue p,
+    .block--blue .figure-label {
+      color: var(--on-primary);
+    }
+
+    .block--flat {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    /* Asymmetric Layout Helpers */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-1-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (min-width: 440px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    button, .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    button:hover:not(:disabled), .btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    button:active:not(:disabled), .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--active:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Links inside jump nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .jump-link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Tags & Key Figures */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--positive {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .tag--error {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Forms & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+
+    select {
+      padding-right: var(--space-xl);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+
+    textarea {
+      border: var(--border-medium);
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    /* Terms Bar */
+    .terms-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+      padding: 0;
+      list-style: none;
+    }
+
+    .terms-list li {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      padding: 2px var(--space-sm);
+    }
+
+    /* Checkboxes (Be Able To Skills) */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.is-done {
+      background: var(--primary-container);
+    }
+
+    /* Hierarchy Ladder */
+    .ladder {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ladder-step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+
+    .ladder-rank {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .ladder-rank--top {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Feedback Boxes */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+
+    .feedback-box--pass {
+      border-left: 8px solid var(--positive);
+    }
+
+    .feedback-box--warn {
+      border-left: 8px solid var(--error);
+    }
+
+    .feedback-box--half {
+      border-left: 8px solid var(--primary-container);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: var(--space-xs) 0 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 1.5em 1fr;
+      font-size: 0.9375rem;
+    }
+
+    .check-list .ok { color: var(--positive); font-weight: 700; }
+    .check-list .no { color: var(--error); font-weight: 700; }
+
+    .sample-answers {
+      margin-top: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+
+    .sample-answers > summary {
+      cursor: pointer;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+    }
+
+    .sample-answers .sample {
+      padding: var(--space-sm) var(--space-md);
+      border-top: 2px solid var(--outline);
+    }
+
+    .sample-answers .sample p { margin: var(--space-xs) 0 0; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      border: var(--border-medium);
+      background: var(--background);
+      margin-block: var(--space-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* SVG Schematics */
+    .svg-frame {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      width: 100%;
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Bar Chart Comparison */
+    .bar-track {
+      height: 28px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      width: 100%;
+      position: relative;
+    }
+
+    .bar-fill-red {
+      height: 100%;
+      background: var(--data-1);
+      border-right: 2px solid var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .bar-fill-blue {
+      height: 100%;
+      background: var(--data-2);
+      border-right: 2px solid var(--outline);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz / Sorter Option Rows */
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .option-btn {
+      justify-content: flex-start;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .option-btn.is-selected-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .option-btn.is-selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Step-by-step math readout */
+    .math-steps {
+      background: var(--background);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-grid,
+      .split-2-1,
+      .split-1-2 {
+        grid-template-columns: 1fr;
+      }
+      .ladder-step {
+        grid-template-columns: 38px minmax(0, 1fr);
+      }
+      .ladder-step .tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & SEMESTER OVERVIEW -->
+    <header>
+      <div class="kicker">Semester 1 Final Review · Foundations of Engineering &amp; Technology</div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">Engineering <mark>Mastery</mark> Primer</h1>
+          <p class="lead">
+            A hands-on study workshop for all eight semester units. Master the principles, step-by-step calculations, and design reasoning behind the exam—so you can solve any variation independently without memorizing answers.
+          </p>
+
+          <div class="figure-row" aria-label="Final Exam Format Overview">
+            <div>
+              <span class="figure-label">Total Score</span>
+              <span class="figure-value">25 pts</span>
+              <span class="caption">Each point = 4% of exam grade</span>
+            </div>
+            <div>
+              <span class="figure-label">Part 1 &amp; 2</span>
+              <span class="figure-value">16 MC · 7 T/F</span>
+              <span class="caption">Cumulative concepts &amp; problem solving</span>
+            </div>
+            <div>
+              <span class="figure-label">Part 3</span>
+              <span class="figure-value">2 Short Ans.</span>
+              <span class="caption">Make:able team-specific evidence</span>
+            </div>
+          </div>
+
+          <nav class="jump-nav" aria-label="Jump to Study Units">
+            <a class="jump-link" href="#unit-1">01 Safety</a>
+            <a class="jump-link" href="#unit-2">02 Design Process</a>
+            <a class="jump-link" href="#unit-3">03 Measurement</a>
+            <a class="jump-link" href="#unit-4">04 Load Paths</a>
+            <a class="jump-link" href="#unit-5">05 Sketching</a>
+            <a class="jump-link" href="#unit-6">06 3D Printing</a>
+            <a class="jump-link" href="#unit-7">07 Fusion CAD</a>
+            <a class="jump-link" href="#unit-8">08 Make:able</a>
+            <a class="jump-link" href="#confused-pairs">Easily Confused</a>
+            <a class="jump-link" href="#short-answer-prep">Short Answer Prep</a>
+            <a class="jump-link" href="#readiness-check">Readiness Check</a>
+          </nav>
+        </div>
+
+        <aside class="block block--yellow" aria-label="Study Mastery Tracker">
+          <span class="figure-label">Your Study Readiness</span>
+          <span class="figure-value" id="hero-mastery-pct">0%</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="hero-progress-fill"></div>
+          </div>
+          <p class="caption" id="hero-mastery-detail">0 of 22 skills verified · 0 of 8 checks solved</p>
+          <p style="font-size: 0.9375rem;">
+            <strong>How to study:</strong> Explain each "Be Able To" prompt out loud in your own words before checking the box. Your progress and Make:able prep notes save automatically in this browser on this device. Use Export Notes to keep a copy.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn--blue" onclick="exportStudyNotes()">Export Notes (.txt)</button>
+            <button type="button" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+          </div>
+          <div id="tracker-status-msg" class="caption" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+        </aside>
+      </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- UNIT 1: SAFETY AND ENGINEERING IDENTITY -->
+    <section id="unit-1" class="section-open accent-red reveal-section">
+      <span class="kicker">Unit 01 · Safety &amp; Engineering Identity</span>
+      <h2>Engineer Hazards Out Before Relying on Human Memory</h2>
+      <p>
+        In engineering safety, a <strong>hazard</strong> is any source with the potential to cause harm (a spinning blade, an unguarded ledge, a wet floor), while <strong>risk</strong> measures both how likely harm is and how severe it would be. Hazards can be <em>immediate</em> (active danger right now), <em>potential</em> (could happen if conditions change), or <em>hidden</em> (concealed inside equipment or behind panels).
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 1 Key Terms">
+        <li>hazard</li>
+        <li>risk</li>
+        <li>immediate / potential / hidden hazard</li>
+        <li>hierarchy of controls</li>
+        <li>elimination</li>
+        <li>substitution</li>
+        <li>engineering control</li>
+        <li>administrative control</li>
+        <li>PPE</li>
+        <li>stop-work authority</li>
+      </ul>
+
+      <div class="split-2-1">
+        <div class="block">
+          <h3>The 5-Layer Hierarchy of Controls (Strongest to Weakest)</h3>
+          <p class="caption">
+            Controls at the top change the physical design so mistakes cannot happen. Controls at the bottom rely on people remembering rules or wearing gear every time.
+          </p>
+          <div class="ladder">
+            <div class="ladder-step">
+              <span class="ladder-rank ladder-rank--top">1</span>
+              <div>
+                <strong>Elimination</strong> — Physically remove the hazard completely so it no longer exists.
+              </div>
+              <span class="tag tag--blue">Strongest</span>
+            </div>
+            <div class="ladder-step">
+              <span class="ladder-rank">2</span>
+              <div>
+                <strong>Substitution</strong> — Replace the hazardous material or process with a safer one.
+              </div>
+              <span class="tag">High</span>
+            </div>
+            <div class="ladder-step">
+              <span class="ladder-rank">3</span>
+              <div>
+                <strong>Engineering Control</strong> — Build physical barriers or isolation into the structure/machine itself (does not depend on human behavior).
+              </div>
+              <span class="tag">Structural</span>
+            </div>
+            <div class="ladder-step">
+              <span class="ladder-rank">4</span>
+              <div>
+                <strong>Administrative Control</strong> — Change how people work via written procedures, warning signs, checklists, or training.
+              </div>
+              <span class="tag">Behavioral</span>
+            </div>
+            <div class="ladder-step">
+              <span class="ladder-rank">5</span>
+              <div>
+                <strong>Personal Protective Equipment (PPE)</strong> — Protect the individual worker with goggles, gloves, or ear protection.
+              </div>
+              <span class="tag">Last Resort</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block block--paper">
+          <h3>Interactive Practice: Classify the Safety Control</h3>
+          <p class="caption">
+            Test your reasoning on fresh workshop scenarios. Ask first: <em>Does this remove the hazard, modify the structure, or rely on human behavior?</em>
+          </p>
+          <div class="field-group">
+            <label class="field-label" for="safety-scenario-select">Choose a Workshop Scenario</label>
+            <select id="safety-scenario-select" onchange="loadSafetyScenario(this.value)">
+              <option value="0">1. Locking clear polycarbonate shield over a CNC spindle</option>
+              <option value="1">2. Removing a sharp protruding bracket in CAD before 3D printing</option>
+              <option value="2">3. Posting a "Hot Build Plate — 60°C" sticker on the printer</option>
+              <option value="3">4. Switching from aerosol spray lacquer to brush-on water acrylic</option>
+              <option value="4">5. Requiring safety glasses when using the drill press</option>
+            </select>
+          </div>
+          <div class="btn-row" role="group" aria-label="Control Layer Choices">
+            <button type="button" onclick="checkSafetyChoice(0)">Elimination</button>
+            <button type="button" onclick="checkSafetyChoice(1)">Substitution</button>
+            <button type="button" onclick="checkSafetyChoice(2)">Engineering</button>
+            <button type="button" onclick="checkSafetyChoice(3)">Administrative</button>
+            <button type="button" onclick="checkSafetyChoice(4)">PPE</button>
+          </div>
+          <div id="safety-feedback" class="feedback-box" aria-live="polite">
+            Select a control layer above to check your classification reasoning.
+          </div>
+        </div>
+      </div>
+
+      <div class="block block--flat" style="margin-top: var(--space-lg);">
+        <h3>Stop-Work Authority &amp; Structural Code Analysis</h3>
+        <div class="card-grid">
+          <div>
+            <p>
+              <strong>Stop-Work Authority (SWA):</strong> Every certified engineer and team member has both the right and responsibility to halt an activity that appears unsafe. Crucially, using stop-work authority carries <strong>no penalty or punishment</strong>—even if a closer check reveals the setup was safe.
+            </p>
+          </div>
+          <div>
+            <p>
+              <strong>Applying the Framework to Building Codes (e.g., Deuteronomy 22:8):</strong> When analyzing any safety rule or historical building code like putting a railing/battlement on a roof, ask: <em>Is the safeguard built into the physical structure itself, or does it merely warn, command a routine, or outfit one person?</em>
+            </p>
+          </div>
+        </div>
+        <ul class="checklist" id="checklist-unit-1"></ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 2: THE ENGINEERING DESIGN PROCESS -->
+    <section id="unit-2" class="section-open accent-blue reveal-section">
+      <span class="kicker kicker--blue">Unit 02 · The Engineering Design Process</span>
+      <h2>Separate Design Boundaries from Goals—and Isolate One Change at a Time</h2>
+      <p>
+        Strong engineering teams define what success looks like before building. That requires separating <strong>criteria</strong> (measurable performance targets you want to maximize or achieve) from <strong>constraints</strong> (hard limits or restrictions your design cannot violate).
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 2 Key Terms">
+        <li>criterion</li>
+        <li>constraint</li>
+        <li>variable</li>
+        <li>prototype</li>
+        <li>Version 1 / Version 2</li>
+        <li>evidence</li>
+      </ul>
+
+      <div class="split-1-2">
+        <div class="block">
+          <h3>Interactive Requirement Sorter</h3>
+          <p class="caption">
+            Click whether each project specification is a <strong>Criterion</strong> (performance target) or a <strong>Constraint</strong> (design boundary).
+          </p>
+          <div id="req-sorter-list" style="display: grid; gap: var(--space-sm);"></div>
+        </div>
+
+        <div class="block block--paper">
+          <h3>Why Controlled Iteration Matters (V1 → V2)</h3>
+          <p>
+            Suppose a team builds a prototype delivery rover. Between Version 1 and Version 2, they want faster, more reliable runs. Compare what happens if they change <strong>three variables at once</strong> versus isolating <strong>one variable</strong>.
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="iter-btn-multi" class="btn--active" onclick="setIterationMode('multi')">Change 3 Variables Together</button>
+            <button type="button" id="iter-btn-single" onclick="setIterationMode('single')">Isolate 1 Variable Per Test</button>
+          </div>
+          <div id="iteration-lab-output" class="block--flat"></div>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-2"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 3: MEASUREMENT AND TESTING -->
+    <section id="unit-3" class="section-open accent-yellow reveal-section">
+      <span class="kicker kicker--yellow">Unit 03 · Measurement &amp; Structural Testing</span>
+      <h2>Convert Units Systematically and Measure Efficiency Per Gram</h2>
+      <p>
+        Holding the highest total weight does not automatically make a structure the best design. Engineers compare designs fairly using <strong>structural efficiency</strong>—how much load a structure carries relative to its own mass—and match the test type to what they need to learn.
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 3 Key Terms">
+        <li>unit conversion</li>
+        <li>structural efficiency</li>
+        <li>proof test</li>
+        <li>destructive test</li>
+        <li>service load</li>
+        <li>failure load</li>
+      </ul>
+
+      <div class="card-grid">
+        <!-- Dimensional Conversion Workbench -->
+        <div class="card-wrapper">
+          <div class="block">
+            <span class="figure-label">Framework 1 · Dimensional Conversion</span>
+            <h3>Millimeters to Inches Step-by-Step</h3>
+            <p class="caption">
+              Exact conversion factor: <span class="mono">1 inch = 25.4 mm</span>. Divide millimeters by <span class="mono">25.4</span> so the <span class="mono">mm</span> units cancel out.
+            </p>
+            <div class="field-group">
+              <label class="field-label" for="conv-mm-input">Millimeters (mm)</label>
+              <input type="number" id="conv-mm-input" value="101.6" step="0.1" min="0" oninput="syncConvFromMm(this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="conv-in-input">Inches (in)</label>
+              <input type="number" id="conv-in-input" value="4.00" step="0.1" min="0" oninput="syncConvFromIn(this.value)">
+            </div>
+            <div class="btn-row" style="margin-bottom: var(--space-md);">
+              <button type="button" onclick="loadConvPreset(101.6)">Study Guide: 101.6 mm</button>
+              <button type="button" onclick="loadConvPreset(76.2)">76.2 mm</button>
+              <button type="button" onclick="loadConvPreset(127)">127.0 mm</button>
+              <button type="button" onclick="loadConvPreset(38.1)">38.1 mm</button>
+            </div>
+            <div class="math-steps" id="conv-steps-box"></div>
+          </div>
+        </div>
+
+        <!-- Structural Efficiency Simulator -->
+        <div class="card-wrapper">
+          <div class="block">
+            <span class="figure-label">Framework 2 · Efficiency Ratio</span>
+            <h3>Tower X vs. Tower Y Lab</h3>
+            <p class="caption">
+              Formula: <span class="mono">Efficiency = Failure Load (g) / Structure Mass (g)</span>. Pre-loaded with the Study Guide practice towers—adjust sliders to explore!
+            </p>
+            <div class="card-inner-split">
+              <div>
+                <div class="field-group">
+                  <label class="field-label" for="tx-load">Tower X Failure Load (g): <span id="tx-load-val" class="mono">2400</span></label>
+                  <input type="range" id="tx-load" min="500" max="5000" step="100" value="2400" oninput="updateEfficiencyLab()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="tx-mass">Tower X Mass (g): <span id="tx-mass-val" class="mono">80</span></label>
+                  <input type="range" id="tx-mass" min="20" max="250" step="5" value="80" oninput="updateEfficiencyLab()">
+                </div>
+              </div>
+              <div>
+                <div class="field-group">
+                  <label class="field-label" for="ty-load">Tower Y Failure Load (g): <span id="ty-load-val" class="mono">3500</span></label>
+                  <input type="range" id="ty-load" min="500" max="5000" step="100" value="3500" oninput="updateEfficiencyLab()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="ty-mass">Tower Y Mass (g): <span id="ty-mass-val" class="mono">140</span></label>
+                  <input type="range" id="ty-mass" min="20" max="250" step="5" value="140" oninput="updateEfficiencyLab()">
+                </div>
+              </div>
+            </div>
+            <div id="efficiency-bars" style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);"></div>
+            <div id="efficiency-verdict" class="feedback-box" style="margin-top: var(--space-md);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block block--paper" style="margin-top: var(--space-lg);">
+        <h3>Proof Test vs. Destructive Test</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test Type</th>
+                <th>Target Load</th>
+                <th>Outcome on Part</th>
+                <th>What It Tells the Engineer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Proof Test</strong></td>
+                <td>Loads up to expected <strong>service load</strong></td>
+                <td>No failure; part stays usable</td>
+                <td>Verifies the real deliverable safely handles normal operating conditions.</td>
+              </tr>
+              <tr>
+                <td><strong>Destructive Test</strong></td>
+                <td>Loads until <strong>failure load</strong> is reached</td>
+                <td>Structure breaks / collapses</td>
+                <td>Reveals maximum capacity, exact failure mode, and safety margin on a test unit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-3"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 4: LOAD PATHS AND TRUSSES -->
+    <section id="unit-4" class="section-open accent-black reveal-section">
+      <span class="kicker">Unit 04 · Load Paths &amp; Trusses</span>
+      <h2>Read Force Direction in Members—and Close Every Triangle</h2>
+      <p>
+        Every structure transfers weight along a <strong>load path</strong> from the applied force down to the supports. Along that path, structural <strong>members</strong> experience either <strong>tension</strong> (pulling apart) or <strong>compression</strong> (pushing together).
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 4 Key Terms">
+        <li>load path</li>
+        <li>tension</li>
+        <li>compression</li>
+        <li>buckling</li>
+        <li>member</li>
+        <li>triangulation</li>
+        <li>truss</li>
+      </ul>
+
+      <div class="split-2-1">
+        <div class="block">
+          <h3>Interactive Truss &amp; Triangulation Lab</h3>
+          <p class="caption">
+            Switch between frame geometries to see how triangles lock joints against sideways collapse—and why non-triangulating members waste mass.
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="truss-btn-rect" onclick="setTrussMode('rect')">1. Unbraced Rectangle</button>
+            <button type="button" id="truss-btn-non" onclick="setTrussMode('non')">2. Extra Member (No Triangle)</button>
+            <button type="button" id="truss-btn-tri" class="btn--active" onclick="setTrussMode('tri')">3. Closed Triangle Truss</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="truss-svg" viewBox="0 0 520 230" role="img" aria-label="Truss triangulation schematic"></svg>
+          </div>
+          <div id="truss-caption" class="feedback-box" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="block block--paper">
+          <h3>Tension vs. Compression Diagnostics</h3>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="block--flat">
+              <span class="tag tag--blue">Tension (Pulling)</span>
+              <p style="margin-top: var(--space-sm); margin-bottom: 0;">
+                <strong>What you see:</strong> Member visibly <em>lengthens</em> or stretches tight.<br>
+                <strong>How it fails:</strong> Snaps, tears, or pulls free at the joint.
+              </p>
+            </div>
+            <div class="block--flat">
+              <span class="tag">Compression (Pushing)</span>
+              <p style="margin-top: var(--space-sm); margin-bottom: 0;">
+                <strong>What you see:</strong> Member visibly <em>shortens</em> or bows outward.<br>
+                <strong>How it fails:</strong> <strong>Buckling</strong> (sudden sideways bending in slender bars) or crushing.
+              </p>
+            </div>
+            <div class="block--flat">
+              <span class="tag tag--yellow">Rule of Triangulation</span>
+              <p style="margin-top: var(--space-sm); margin-bottom: 0;">
+                A triangle cannot change shape without changing the length of a side. Any bar that <strong>closes a triangle</strong> adds stiffness; a bar that closes no triangle adds weight without preventing collapse.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-4"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 5: SKETCHING AND MODELS -->
+    <section id="unit-5" class="section-open accent-blue reveal-section">
+      <span class="kicker kicker--blue">Unit 05 · Sketching &amp; Engineering Models</span>
+      <h2>Project 2D Views Accurately and Distinguish Mock-Ups from Prototypes</h2>
+      <p>
+        Before cutting materials or printing plastic, engineers communicate geometry through standardized drawings—switching cleanly between flat multi-view <strong>orthographic projections</strong> and 3D <strong>isometric drawings</strong>.
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 5 Key Terms">
+        <li>orthographic projection</li>
+        <li>isometric drawing</li>
+        <li>annotated sketch</li>
+        <li>conceptual model</li>
+        <li>mathematical model</li>
+        <li>physical model</li>
+        <li>mock-up</li>
+        <li>prototype</li>
+      </ul>
+
+      <div class="split-1-2">
+        <div class="block block--paper">
+          <h3>Drawing View Explorer</h3>
+          <p class="caption">
+            Toggle the schematic to inspect exact angles and view layouts for a stepped engineering block.
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="view-btn-ortho" class="btn--active" onclick="setSketchMode('ortho')">Orthographic (3 Views)</button>
+            <button type="button" id="view-btn-iso" onclick="setSketchMode('iso')">Isometric (30° Grid)</button>
+          </div>
+          <div id="sketch-explanation" class="block--flat"></div>
+        </div>
+
+        <div class="svg-frame">
+          <svg id="sketch-svg" viewBox="0 0 540 260" role="img" aria-label="Orthographic vs Isometric drawing schematic"></svg>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <div class="block">
+          <span class="tag">Model Type 1</span>
+          <h3 style="margin-top: var(--space-xs);">Conceptual &amp; Mathematical Models</h3>
+          <p style="margin-bottom: 0;">
+            <strong>Conceptual models</strong> (annotated sketches, block diagrams) communicate ideas and parts. <strong>Mathematical models</strong> use equations and calculations (like structural efficiency or unit conversions) to predict performance before building.
+          </p>
+        </div>
+        <div class="block block--yellow">
+          <span class="tag">Physical Models</span>
+          <h3 style="margin-top: var(--space-xs);">Mock-Up vs. Prototype</h3>
+          <p style="margin-bottom: 0;">
+            A <strong>mock-up</strong> checks size, shape, ergonomics, or appearance—it <em>does not function</em>. A <strong>prototype</strong> is a <em>working model</em> built to be tested under real conditions so the team can collect performance evidence.
+          </p>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-5"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 6: 3D PRINTING AND SLICING -->
+    <section id="unit-6" class="section-open accent-red reveal-section">
+      <span class="kicker">Unit 06 · 3D Printing (FDM) &amp; Slicing</span>
+      <h2>Trace the File Pipeline and Predict Slicer Trade-Offs</h2>
+      <p>
+        Fused Deposition Modeling (FDM) printers build parts layer by layer out of melted filament. A printer cannot read a parametric CAD model directly—it needs a <strong>slicer</strong> to translate 3D surface geometry into exact layer-by-layer movement commands.
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 6 Key Terms">
+        <li>FDM</li>
+        <li>STL</li>
+        <li>G-code</li>
+        <li>slicer</li>
+        <li>infill</li>
+        <li>layer height</li>
+        <li>supports</li>
+      </ul>
+
+      <div class="block" style="margin-bottom: var(--space-lg);">
+        <h3>Interactive CAD-to-Print Pipeline</h3>
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" id="pipe-btn-0" class="btn--active" onclick="setPipelineStep(0)">1. CAD Model (.f3d)</button>
+          <button type="button" id="pipe-btn-1" onclick="setPipelineStep(1)">2. Export Mesh (.stl)</button>
+          <button type="button" id="pipe-btn-2" onclick="setPipelineStep(2)">3. Slicer Software</button>
+          <button type="button" id="pipe-btn-3" onclick="setPipelineStep(3)">4. Machine Code (.gcode)</button>
+          <button type="button" id="pipe-btn-4" onclick="setPipelineStep(4)">5. FDM Printed Part</button>
+        </div>
+        <div id="pipeline-detail" class="block--flat"></div>
+      </div>
+
+      <div class="split-2-1">
+        <div class="block block--paper">
+          <h3>Interactive Slicer Trade-Off Simulator</h3>
+          <p class="caption">
+            Adjust <strong>Infill %</strong> and <strong>Layer Height</strong> to observe how internal density, layer count, smoothness, weight, strength, and print time respond.
+          </p>
+          <div class="field-group">
+            <label class="field-label" for="slicer-infill">Infill Density: <span id="slicer-infill-val" class="mono">20%</span></label>
+            <input type="range" id="slicer-infill" min="10" max="80" step="10" value="20" oninput="updateSlicerLab()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="slicer-layer">Layer Height: <span id="slicer-layer-val" class="mono">0.20 mm</span></label>
+            <input type="range" id="slicer-layer" min="0.10" max="0.30" step="0.05" value="0.20" oninput="updateSlicerLab()">
+          </div>
+          <div id="slicer-metrics" class="figure-row"></div>
+          <div id="slicer-explanation" class="feedback-box" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="svg-frame">
+          <span class="figure-label">Cross-Section Preview (Infill &amp; Layer Stack)</span>
+          <svg id="slicer-svg" viewBox="0 0 280 280" role="img" aria-label="Slicer infill and layer height cross-section preview"></svg>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-6"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 7: FUSION BASICS -->
+    <section id="unit-7" class="section-open accent-yellow reveal-section">
+      <span class="kicker kicker--yellow">Unit 07 · Fusion CAD Fundamentals</span>
+      <h2>Anchor Sketches to the Origin and Close Every Profile</h2>
+      <p>
+        Parametric CAD models remember how they were built in a sequential <strong>Timeline</strong>. Reliable 3D bodies depend on two foundational sketch habits: anchoring geometry to the fixed <strong>Origin</strong> and ensuring every 2D <strong>profile</strong> is completely enclosed.
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 7 Key Terms">
+        <li>Origin</li>
+        <li>sketch</li>
+        <li>profile</li>
+        <li>constraint</li>
+        <li>dimension</li>
+        <li>Revolve</li>
+        <li>Extrude</li>
+        <li>Body</li>
+        <li>Timeline</li>
+      </ul>
+
+      <div class="card-grid">
+        <div class="block">
+          <h3>Interactive Profile Closure Inspector</h3>
+          <p class="caption">
+            Why does a sketch that "looks finished" sometimes refuse to Extrude or Revolve into a 3D Body? Toggle below to inspect the endpoints.
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="prof-btn-open" onclick="setProfileMode('open')">Open Profile (Gap Error)</button>
+            <button type="button" id="prof-btn-closed" class="btn--active" onclick="setProfileMode('closed')">Enclosed Profile (Ready)</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="profile-svg" viewBox="0 0 360 180" role="img" aria-label="Open vs Closed CAD Sketch Profile"></svg>
+          </div>
+          <p id="profile-caption" class="caption" style="margin-top: var(--space-sm); margin-bottom: 0;"></p>
+        </div>
+
+        <div class="block block--paper">
+          <h3>Extrude vs. Revolve + Origin Anchor</h3>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" id="cad-btn-extrude" class="btn--active" onclick="setCadTool('extrude')">Extrude Tool</button>
+            <button type="button" id="cad-btn-revolve" onclick="setCadTool('revolve')">Revolve Tool</button>
+          </div>
+          <div class="svg-frame">
+            <svg id="cadtool-svg" viewBox="0 0 360 170" role="img" aria-label="Extrude vs Revolve 3D creation"></svg>
+          </div>
+          <div id="cadtool-caption" class="block--flat" style="margin-top: var(--space-sm);"></div>
+          <p style="margin-top: var(--space-md); margin-bottom: 0;">
+            <strong>Why the Origin Matters:</strong> The Origin <span class="mono">(0,0,0)</span> is the <em>only fixed point</em> in the Fusion workspace. Referencing sketches to it with <strong>constraints</strong> (geometric rules like horizontal, tangent, coincident) and <strong>dimensions</strong> (exact numerical sizes) prevents your parts from drifting when edited in the Timeline.
+          </p>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-7"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- UNIT 8: MAKE:ABLE END USERS AND EMPATHY -->
+    <section id="unit-8" class="section-open accent-blue reveal-section">
+      <span class="kicker kicker--blue">Unit 08 · Make:able — End Users &amp; Empathy</span>
+      <h2>Build Design Decisions on Direct Evidence and Signed Consent</h2>
+      <p>
+        Assistive design starts with understanding the real person—your <strong>end user</strong> (or named <strong>Make:able Champion</strong>)—not guessing what might look cool. Good empathy uncovers specific <strong>pain points</strong>: both the physical difficulties and emotional frustrations someone experiences in daily routines.
+      </p>
+
+      <ul class="terms-list" aria-label="Unit 8 Key Terms">
+        <li>end user</li>
+        <li>empathy</li>
+        <li>pain point</li>
+        <li>user interview</li>
+        <li>observation</li>
+        <li>assumption</li>
+        <li>evidence</li>
+        <li>consent form</li>
+        <li>Make:able Champion</li>
+        <li>iteration</li>
+      </ul>
+
+      <div class="split-2-1">
+        <div class="block">
+          <h3>Interactive Classifier: Assumption vs. Evidence</h3>
+          <p class="caption">
+            Click <strong>Evidence</strong> (direct observation, quote, or logged data) or <strong>Assumption</strong> (untested guess or opinion) for each fresh team note.
+          </p>
+          <div id="empathy-sorter-list" style="display: grid; gap: var(--space-sm);"></div>
+        </div>
+
+        <div class="block block--yellow">
+          <h3>Empathy Methods &amp; Consent Rules</h3>
+          <p>
+            <strong>Strongest Empathy:</strong> Direct <strong>user interviews</strong> paired with <strong>observing</strong> the user in their real daily routine beat reading one article, guessing with classmates, or building a product first and asking afterward.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Mandatory Consent Rule:</strong> A team must obtain <strong>signed consent forms</strong> <em>before</em> interviewing, photographing, or filming an end user. Spoken ("verbal") agreement alone is never enough.
+          </p>
+        </div>
+      </div>
+
+      <ul class="checklist" id="checklist-unit-8"></ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 9: EASILY CONFUSED PAIRS -->
+    <section id="confused-pairs" class="section-open accent-black reveal-section">
+      <span class="kicker">Rapid Distinctions · Study Guide Checklist</span>
+      <h2>Eight Easily Confused Pairs—Spot the Difference Fast</h2>
+      <p>
+        Many exam mistakes happen when two related engineering terms look similar. Click any pair below to reveal the decisive test-day distinction and mark it reviewed.
+      </p>
+      <div class="card-grid" id="confused-pairs-grid"></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 10: SHORT ANSWER PREP WORKSHOP -->
+    <section id="short-answer-prep" class="section-open accent-red reveal-section">
+      <span class="kicker">Part 3 Prep · Make:able Short Answer Workshop</span>
+      <h2>Structure Your Team’s Evidence Before Exam Day</h2>
+      <p>
+        The two short-answer questions are worth 1 point each and are graded directly against your team’s <strong>Make:able workbook</strong> (End User page, empathy documentation, challenge framing, and iteration pages). Type your answer below and the Answer Checker shows which rubric parts are there and which are missing. Open the sample answers to see what 0, ½ and 1 point look like.
+      </p>
+
+      <div class="card-grid">
+        <!-- Q24 Prep -->
+        <div class="block block--paper">
+          <span class="tag tag--yellow">Short Answer Prep A · End User &amp; Problem</span>
+          <h3 style="margin-top: var(--space-xs);">Who You Design For &amp; Their Specific Pain Point</h3>
+          <p class="caption">
+            <strong>1-Point Rubric:</strong> Name the end user with useful detail (or the named Make:able Champion) <strong>AND</strong> state a specific daily challenge/pain point supported by real empathy evidence. Avoid vague labels ("an old person") or naming only a product ("a bottle opener").
+          </p>
+          <div class="field-group">
+            <label class="field-label" for="sa-end-user">End User (Specific Detail or Make:able Champion Name)</label>
+            <input type="text" id="sa-end-user" placeholder="e.g., Make:able Champion [Name] or specific user role/situation" oninput="saveShortAnswerPrep()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sa-pain-point">Specific Daily Pain Point (Physical or Emotional Challenge)</label>
+            <textarea id="sa-pain-point" placeholder="Describe the specific daily task struggle, not just a product name" oninput="saveShortAnswerPrep()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sa-evidence">Supporting Empathy Evidence (Interview, Observation, Photo Log, Simulation)</label>
+            <textarea id="sa-evidence" placeholder="What specific detail did you observe, hear in an interview, or log?" oninput="saveShortAnswerPrep()"></textarea>
+          </div>
+          <div id="sa-q24-rubric" class="feedback-box" aria-live="polite"></div>
+          <details class="sample-answers">
+            <summary>See scored sample answers (0, ½ and 1 point)</summary>
+            <div class="sample">
+              <p class="caption" style="margin:0;">These are about a made-up team. Don't copy them: your answer must come from your own team's workbook.</p>
+            </div>
+            <div class="sample">
+              <span class="tag tag--positive">1 point</span>
+              <p>"Our team is designing for Mr. Harold Lee, a 74-year-old neighbor of one of our teammates who has arthritis in both hands. His problem is opening the twist-off caps on his daily medicine bottles. In our interview he told us he sometimes waits for his daughter to visit before he can take his pills. When we watched him try, it took him three tries and a kitchen towel to get one cap off."</p>
+              <p class="caption"><strong>Why:</strong> a specific person with useful detail, a specific daily challenge, and evidence from both an interview and an observation.</p>
+            </div>
+            <div class="sample">
+              <span class="tag tag--yellow">½ point</span>
+              <p>"We are designing for an old man with arthritis. He has trouble opening things, so we are making a jar opener."</p>
+              <p class="caption"><strong>Why:</strong> it names a user and a problem, but "an old man" and "trouble opening things" are vague, the problem is described as a product, and there is no evidence from empathy work.</p>
+            </div>
+            <div class="sample">
+              <span class="tag tag--error">0 points</span>
+              <p>"We are making a phone stand because it is a cool project."</p>
+              <p class="caption"><strong>Why:</strong> no end user and no problem.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Q25 Prep -->
+        <div class="block block--paper">
+          <span class="tag tag--blue">Short Answer Prep B · Process Timeline</span>
+          <h3 style="margin-top: var(--space-xs);">At Least Four Ordered Steps with Evidence</h3>
+          <p class="caption">
+            <strong>1-Point Rubric:</strong> List at least <strong>4 real Make:able steps</strong> in sensible chronological order (<em>Empathy → Framing → Ideation → Prototyping → Testing/Iteration</em>), each with one specific detail (who, what, when, or result).
+          </p>
+          <div id="sa-steps-container" style="display: grid; gap: var(--space-sm);"></div>
+          <div id="sa-q25-rubric" class="feedback-box" aria-live="polite"></div>
+          <details class="sample-answers">
+            <summary>See scored sample answers (0, ½ and 1 point)</summary>
+            <div class="sample">
+              <p class="caption" style="margin:0;">These are about a made-up team. Don't copy them: your answer must come from your own team's workbook.</p>
+            </div>
+            <div class="sample">
+              <span class="tag tag--positive">1 point</span>
+              <p>"1. We formed our team on October 2 and chose roles; Maya was our lead researcher. 2. We got Mr. Lee's signed consent form, then interviewed him on October 9. He said his medicine bottles are the hardest thing he opens each day. 3. We wrote our How Might We question, 'How might we help Mr. Lee open his medicine without twisting with his fingers?', and listed three design criteria. 4. We sketched 12 ideas and chose a lever-style cap grip. 5. We printed our V1 prototype and tested it with him. It slipped on 2 of 5 tries, so we added a rubber pad for V2."</p>
+              <p class="caption"><strong>Why:</strong> five real steps in a sensible order (empathy, framing, ideas, prototype, test), each with a who, what, when or result.</p>
+            </div>
+            <div class="sample">
+              <span class="tag tag--yellow">½ point</span>
+              <p>"First we did empathy. Then we brainstormed ideas. Then we made a prototype and tested it."</p>
+              <p class="caption"><strong>Why:</strong> real steps in order, but none has a specific detail or piece of evidence.</p>
+            </div>
+            <div class="sample">
+              <span class="tag tag--error">0 points</span>
+              <p>"We built our project and it works."</p>
+              <p class="caption"><strong>Why:</strong> fewer than two real Make:able steps.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 11: CONCEPT READINESS CHECK -->
+    <section id="readiness-check" class="section-open accent-yellow reveal-section">
+      <span class="kicker kicker--yellow">Independent Practice · 8 Original Scenarios</span>
+      <h2>Test Your Problem-Solving Frameworks</h2>
+      <p>
+        These eight original scenarios test the exact reasoning frameworks from Units 1–8 without repeating test items. Pick an answer to see step-by-step reasoning.
+      </p>
+      <div id="readiness-quiz-container" style="display: grid; gap: var(--space-lg);"></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="caption">
+        Source Note: Built from the Foundations of Engineering and Technology Semester 1 Study Guide and curriculum overview (Safety &amp; Engineering Identity, Engineering Design Process, Measurement &amp; Structural Testing, Load Paths &amp; Trusses, Sketching &amp; Models, 3D Printing &amp; Slicing, Fusion CAD Basics, and Make:able Empathy). All practice problems and scenarios in this primer are original study exercises designed to build independent problem-solving mastery without disclosing final exam answers.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (ALL STRINGS IN BACKTICKS FOR SAFETY)
+       ============================================================ */
+
+    const UNIT_CHECKLISTS = {
+      1: [
+        `Put all five layers of the hierarchy of controls in order from strongest to weakest.`,
+        `Explain stop-work authority: who holds it, when to use it, and the no-penalty rule.`,
+        `Analyze a building rule (such as Deuteronomy 22:8) by deciding whether it alters physical structure or human behavior.`
+      ],
+      2: [
+        `Distinguish a measurable criterion from a limiting constraint using a project example.`,
+        `Explain why changing multiple variables at once between V1 and V2 ruins evidence of what worked.`
+      ],
+      3: [
+        `Convert millimeters to inches step-by-step using 1 in = 25.4 mm (try 101.6 mm on paper first).`,
+        `Calculate structural efficiency (failure load / mass) and compare two towers fairly.`,
+        `Explain how a proof test (service load) differs from a destructive test (failure load).`
+      ],
+      4: [
+        `Describe how a member looks and fails under tension vs. compression (buckling/crushing).`,
+        `Explain what a member adds to a frame when it closes a triangle versus when it does not.`
+      ],
+      5: [
+        `Name the three standard orthographic views (top, front, right side) and how they align.`,
+        `Describe isometric angles: 30° horizontal edges and strictly vertical vertical lines.`,
+        `Explain how a non-functioning mock-up differs from a testable working prototype.`
+      ],
+      6: [
+        `Trace CAD -> STL mesh -> Slicer -> G-code -> Printed FDM part and explain each file type.`,
+        `Predict how higher infill affects strength, weight, and print time.`,
+        `Predict how smaller layer height affects surface smoothness, layer count, and print time.`
+      ],
+      7: [
+        `Explain what the Fusion Origin is and why sketches reference it.`,
+        `Spot an unclosed sketch profile (white endpoint dots / gap) vs. an enclosed shaded profile.`,
+        `Contrast Revolve (rotating around an axis) with Extrude (pushing straight along a line).`
+      ],
+      8: [
+        `Define an end user's pain point (physical & emotional challenges) for your Make:able project.`,
+        `Explain why direct interviews and observation build stronger empathy than assumptions or articles.`,
+        `State what must be signed before interviewing or filming any end user.`
+      ]
+    };
+
+    const SAFETY_SCENARIOS = [
+      {
+        correct: 2,
+        explanation: `A physical polycarbonate shield is built into the machine itself—it blocks flying chips without relying on someone remembering a rule. That makes it an Engineering Control.`
+      },
+      {
+        correct: 0,
+        explanation: `Redesigning the part so the sharp corner no longer exists physically removes the hazard completely. That is Elimination—the strongest layer.`
+      },
+      {
+        correct: 3,
+        explanation: `A warning sticker relies on the operator reading, noticing, and obeying a sign. Changing behavior through signs or rules is an Administrative Control.`
+      },
+      {
+        correct: 1,
+        explanation: `Replacing harsh solvent fumes with a less hazardous water-based finish swaps the danger for a safer alternative. That is Substitution.`
+      },
+      {
+        correct: 4,
+        explanation: `Safety glasses do not remove flying debris from the room; they protect only the individual wearing them. Gear worn on the body is PPE—the last line of defense.`
+      }
+    ];
+
+    const REQ_ITEMS = [
+      {
+        text: `The bridge must span at least 300 mm across the test gap.`,
+        answer: `constraint`,
+        why: `It sets a fixed physical boundary the design must fit—not a performance score to optimize.`
+      },
+      {
+        text: `Minimize the total mass of the truss while holding the required load.`,
+        answer: `criterion`,
+        why: `Minimizing mass is a measurable performance target used to judge how well the design performs.`
+      },
+      {
+        text: `Total filament used may not exceed 45 grams.`,
+        answer: `constraint`,
+        why: `A strict resource ceiling limits what you are allowed to spend or use.`
+      },
+      {
+        text: `Achieve the highest structural efficiency (grams held per gram of tower).`,
+        answer: `criterion`,
+        why: `Efficiency is a measurable performance benchmark comparing competing designs.`
+      },
+      {
+        text: `Parts must be fabricated using only classroom PLA filament and cardboard.`,
+        answer: `constraint`,
+        why: `Restricting allowed materials is a hard project boundary.`
+      }
+    ];
+
+    const EMPATHY_ITEMS = [
+      {
+        text: `During observation, Mateo dropped his stylus four times in two minutes while trying to press small buttons.`,
+        answer: `evidence`,
+        why: `This records a direct, countable observation from watching the user in action.`
+      },
+      {
+        text: `I bet Mateo would prefer a bright neon green handle so it looks sporty.`,
+        answer: `assumption`,
+        why: `"I bet" signals an untested personal guess without user input or observation.`
+      },
+      {
+        text: `In her interview, Sofia stated: "Twisting standard medicine caps makes my wrist ache every morning."`,
+        answer: `evidence`,
+        why: `A direct user quote describing a physical pain point is primary empathy evidence.`
+      },
+      {
+        text: `Everyone with low grip strength probably wants a motorized electric opener.`,
+        answer: `assumption`,
+        why: `Broadly guessing what "everyone probably wants" without asking or testing is an assumption.`
+      },
+      {
+        text: `Her daily photo log recorded three spills when pouring from a full two-liter pitcher.`,
+        answer: `evidence`,
+        why: `Logged visual records of real daily difficulties are concrete evidence.`
+      }
+    ];
+
+    const PIPELINE_STEPS = [
+      {
+        title: `1. Parametric CAD Model (.f3d in Fusion)`,
+        body: `Your editable design history lives here. Sketches, dimensions, constraints, Extrudes, and Revolves remain parametric in the Timeline so you can resize features cleanly.`
+      },
+      {
+        title: `2. Export Surface Mesh (.stl)`,
+        body: `Exporting to STL converts smooth CAD surfaces into a network of tiny triangles (a 3D mesh). An STL holds shape geometry only—no Timeline history and no printer temperatures.`
+      },
+      {
+        title: `3. Slicer Software (e.g., PrusaSlicer / Bambu Studio / Cura)`,
+        body: `The slicer cuts the STL mesh into thin horizontal layers and applies your print settings: infill %, layer height, wall count, nozzle temperature, and support structures.`
+      },
+      {
+        title: `4. Machine Instructions (.gcode)`,
+        body: `The slicer outputs G-code: line-by-line text coordinates and commands telling the 3D printer exactly where to move X/Y/Z axes, how hot to run the nozzle/bed, and how much filament to extrude.`
+      },
+      {
+        title: `5. FDM Printed Physical Part`,
+        body: `The printer executes the G-code sequentially, laying melted thermoplastic bead by bead until the physical prototype or test part is complete.`
+      }
+    ];
+
+    const CONFUSED_PAIRS = [
+      {
+        id: `hazard-risk`,
+        a: `Hazard`,
+        b: `Risk`,
+        diff: `A hazard is the source of potential harm (e.g., an exposed blade). Risk combines the likelihood of contact with the severity of injury.`
+      },
+      {
+        id: `criterion-constraint`,
+        a: `Criterion`,
+        b: `Constraint`,
+        diff: `A criterion is a measurable performance goal you aim to optimize (lightest mass, fastest speed). A constraint is a hard boundary you cannot cross (max size, issued parts only).`
+      },
+      {
+        id: `tension-compression`,
+        a: `Tension`,
+        b: `Compression`,
+        diff: `Tension pulls a member apart (it stretches/elongates and fails by snapping). Compression pushes a member together (it shortens and fails by buckling or crushing).`
+      },
+      {
+        id: `proof-destructive`,
+        a: `Proof Test`,
+        b: `Destructive Test`,
+        diff: `A proof test loads up to expected service load without breaking to verify safety. A destructive test loads until failure to measure ultimate capacity.`
+      },
+      {
+        id: `mockup-prototype`,
+        a: `Mock-Up`,
+        b: `Prototype`,
+        diff: `A mock-up checks appearance, scale, or fit and does NOT function. A prototype works functionally so the team can test performance and gather data.`
+      },
+      {
+        id: `stl-gcode`,
+        a: `STL File`,
+        b: `G-code`,
+        diff: `An STL stores 3D triangle mesh geometry exported from CAD. G-code is generated by the slicer and contains step-by-step printer movement and extrusion instructions.`
+      },
+      {
+        id: `revolve-extrude`,
+        a: `Revolve`,
+        b: `Extrude`,
+        diff: `Extrude pushes a 2D profile straight along a linear path. Revolve spins a 2D profile around an axis line to build cylindrical or symmetrical shapes.`
+      },
+      {
+        id: `assumption-evidence`,
+        a: `Assumption`,
+        b: `Evidence`,
+        diff: `An assumption is what a teammate thinks or guesses ("I think she wants..."). Evidence comes from direct quotes, observations, logs, or test measurements.`
+      }
+    ];
+
+    const READINESS_QUESTIONS = [
+      {
+        id: `q1`,
+        unit: `Unit 1 · Safety`,
+        stem: `A workshop replaces a loud, high-kickback table saw step with a pre-cut kit so students never need to rip narrow strips by hand. Which control layer does this best represent?`,
+        options: [
+          `PPE, because students still wear safety glasses`,
+          `Administrative control, because the teacher explains the kit instructions`,
+          `Elimination, because the hazardous cutting operation was removed completely`,
+          `Engineering control, because the saw still exists in the room`
+        ],
+        correct: 2,
+        rationale: `Removing the hazardous step entirely so students never encounter the kickback danger is Elimination—the top tier of the hierarchy of controls.`
+      },
+      {
+        id: `q2`,
+        unit: `Unit 2 · Design Process`,
+        stem: `Between Prototype V1 and V2, a team increases wheel diameter, switches motor gears, and adds a heavier battery at the same time. Test speed rises by 18%. What is the flaw in their testing method?`,
+        options: [
+          `Adding weight always slows down prototypes`,
+          `They cannot isolate which specific change caused the 18% improvement`,
+          `They should have built a mock-up instead of a working prototype`,
+          `There is no flaw because speed increased`
+        ],
+        correct: 1,
+        rationale: `Changing multiple variables simultaneously mixes their effects, leaving the team without evidence of which change actually improved performance.`
+      },
+      {
+        id: `q3`,
+        unit: `Unit 3 · Measurement`,
+        stem: `A bracket measures 76.2 mm long. Using 1 in = 25.4 mm, what is its length in inches—and how should you verify a second prototype meant for delivery to a client without breaking it?`,
+        options: [
+          `3.0 in; run a proof test up to the service load`,
+          `2.5 in; run a destructive test until it snaps`,
+          `3.0 in; run a destructive test up to failure load`,
+          `4.0 in; run a proof test until collapse`
+        ],
+        correct: 0,
+        rationale: `76.2 mm / 25.4 mm/in = 3.0 in. To verify a deliverable unit without ruining it, load only to the expected service load (a proof test).`
+      },
+      {
+        id: `q4`,
+        unit: `Unit 4 · Load Paths`,
+        stem: `When a bridge truss is loaded from above, the top horizontal beam visibly bows slightly inward and shortens before buckling. Which force is acting on that top beam?`,
+        options: [
+          `Tension, because beams always stretch`,
+          `Zero force, because it is horizontal`,
+          `Compression, because shortening and buckling are signatures of pushing forces`,
+          `Triangulation, because it closes a rectangle`
+        ],
+        correct: 2,
+        rationale: `Members under compression shorten under load and tend to fail by buckling (sideways bowing) or crushing.`
+      },
+      {
+        id: `q5`,
+        unit: `Unit 5 · Sketching`,
+        stem: `You are reviewing a classmate's isometric drawing of a cube. Which angle geometry is correct for standard isometric projection?`,
+        options: [
+          `Horizontal edges at 45° and vertical lines at 45°`,
+          `Horizontal edges at 30° from horizontal and vertical lines strictly vertical (90°)` ,
+          `Top, front, and right views stacked flat with 0° lines`,
+          `Horizontal edges flat at 0° and vertical lines tilted at 30°`
+        ],
+        correct: 1,
+        rationale: `In standard isometric drawings, the two horizontal depth/width axes project at 30° from horizontal while vertical lines stay strictly vertical.`
+      },
+      {
+        id: `q6`,
+        unit: `Unit 6 · 3D Printing`,
+        stem: `You reduce a part's layer height from 0.25 mm to 0.12 mm while keeping all other slicer settings constant. How will the print change?`,
+        options: [
+          `Rougher surface and shorter print time`,
+          `Smoother surface and shorter print time`,
+          `Smoother surface and longer print time due to more layers`,
+          `Stronger solid infill with zero change in layer count`
+        ],
+        correct: 2,
+        rationale: `Finer (smaller) layer heights hide stair-stepping for a smoother surface, but require roughly twice as many vertical layers—increasing print time.`
+      },
+      {
+        id: `q7`,
+        unit: `Unit 7 · Fusion CAD`,
+        stem: `You finish drawing a bracket outline in Fusion, but Extrude refuses to select the interior face and two white dot endpoints appear at one corner. What is the problem?`,
+        options: [
+          `You must switch from Extrude to Revolve`,
+          `The sketch profile is not fully enclosed; there is a gap between endpoints`,
+          `The Origin was accidentally included in the sketch`,
+          `Infill must be raised before exporting to STL`
+        ],
+        correct: 1,
+        rationale: `White dots mark unjoined endpoints. Until every corner closes with no gap (creating a shaded profile), Fusion cannot turn the 2D sketch into a 3D solid.`
+      },
+      {
+        id: `q8`,
+        unit: `Unit 8 · Make:able`,
+        stem: `Before recording a video interview with an end user about their daily grip challenges, what must a Make:able team have completed first?`,
+        options: [
+          `A finished 3D printed prototype ready for sale`,
+          `Signed consent forms from the participant (and guardian if required)`,
+          `Verbal ("out loud") permission on camera only`,
+          `At least three classmates guessing the user's pain points`
+        ],
+        correct: 1,
+        rationale: `Ethical research requires signed consent forms in place BEFORE interviewing or filming—verbal agreement alone does not satisfy consent rules.`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (PERSISTED VIA notebookAppApi)
+       ============================================================ */
+
+    let appState = {
+      checkedSkills: {},
+      confusedRevealed: {},
+      quizAnswers: {},
+      reqAnswers: {},
+      empathyAnswers: {},
+      shortAnswerPrep: {
+        endUser: ``,
+        painPoint: ``,
+        evidence: ``,
+        steps: [
+          { phase: `Empathy & Team Setup`, detail: `` },
+          { phase: `Research / Interview / Observation`, detail: `` },
+          { phase: `Challenge Framing & Ideation`, detail: `` },
+          { phase: `Prototyping & Testing / Iteration`, detail: `` }
+        ]
+      }
+    };
+
+    let currentSafetyIndex = 0;
+
+    const STORAGE_KEY = `fet-s1-study-primer-v1`;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        } else {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+      } catch (err) {
+        const msg = document.getElementById(`tracker-status-msg`);
+        if (msg) msg.textContent = `Could not sync state right now; changes remain active in this session.`;
+      }
+    }
+
+    async function initApp() {
+      try {
+        let loaded = null;
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          loaded = await window.notebookAppApi.getAppState();
+        } else {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) loaded = JSON.parse(raw);
+        }
+        {
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              checkedSkills: loaded.checkedSkills || {},
+              confusedRevealed: loaded.confusedRevealed || {},
+              quizAnswers: loaded.quizAnswers || {},
+              reqAnswers: loaded.reqAnswers || {},
+              empathyAnswers: loaded.empathyAnswers || {},
+              shortAnswerPrep: loaded.shortAnswerPrep || appState.shortAnswerPrep
+            };
+          }
+        }
+      } catch (err) {
+        // Proceed cleanly with default empty state
+      }
+
+      renderAllChecklists();
+      renderReqSorter();
+      setIterationMode(`multi`);
+      loadConvPreset(101.6);
+      updateEfficiencyLab();
+      setTrussMode(`tri`);
+      setSketchMode(`ortho`);
+      setPipelineStep(0);
+      updateSlicerLab();
+      setProfileMode(`closed`);
+      setCadTool(`extrude`);
+      renderEmpathySorter();
+      renderConfusedPairs();
+      renderShortAnswerPrep();
+      renderReadinessQuiz();
+      updateHeroTracker();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* ============================================================
+       HERO PROGRESS TRACKER & EXPORT / RESET
+       ============================================================ */
+
+    function updateHeroTracker() {
+      let totalSkills = 0;
+      let doneSkills = 0;
+      Object.keys(UNIT_CHECKLISTS).forEach(function (uKey) {
+        const list = UNIT_CHECKLISTS[uKey];
+        list.forEach(function (_, idx) {
+          totalSkills += 1;
+          if (appState.checkedSkills[uKey + `-` + idx]) doneSkills += 1;
+        });
+      });
+
+      let solvedChecks = 0;
+      READINESS_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correct) solvedChecks += 1;
+      });
+
+      const totalItems = totalSkills + READINESS_QUESTIONS.length;
+      const completedItems = doneSkills + solvedChecks;
+      const pct = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+
+      const pctEl = document.getElementById(`hero-mastery-pct`);
+      const fillEl = document.getElementById(`hero-progress-fill`);
+      const detailEl = document.getElementById(`hero-mastery-detail`);
+
+      if (pctEl) pctEl.textContent = pct + `%`;
+      if (fillEl) fillEl.style.width = pct + `%`;
+      if (detailEl) {
+        detailEl.textContent = doneSkills + ` of ` + totalSkills + ` skills verified · ` + solvedChecks + ` of ` + READINESS_QUESTIONS.length + ` checks solved`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm`;
+        const msg = document.getElementById(`tracker-status-msg`);
+        if (msg) msg.textContent = `Click the reset button once more to clear saved progress.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = {
+        checkedSkills: {},
+        confusedRevealed: {},
+        quizAnswers: {},
+        reqAnswers: {},
+        empathyAnswers: {},
+        shortAnswerPrep: {
+          endUser: ``,
+          painPoint: ``,
+          evidence: ``,
+          steps: [
+            { phase: `Empathy & Team Setup`, detail: `` },
+            { phase: `Research / Interview / Observation`, detail: `` },
+            { phase: `Challenge Framing & Ideation`, detail: `` },
+            { phase: `Prototyping & Testing / Iteration`, detail: `` }
+          ]
+        }
+      };
+      renderAllChecklists();
+      renderReqSorter();
+      renderEmpathySorter();
+      renderConfusedPairs();
+      renderShortAnswerPrep();
+      renderReadinessQuiz();
+      updateHeroTracker();
+      const msg = document.getElementById(`tracker-status-msg`);
+      if (msg) msg.textContent = `All study progress and notes cleared.`;
+      saveState();
+    }
+
+    function exportStudyNotes() {
+      const sa = appState.shortAnswerPrep;
+      const lines = [
+        `FOUNDATIONS OF ENGINEERING & TECHNOLOGY — STUDY NOTES`,
+        `=====================================================`,
+        ``,
+        `SHORT ANSWER PREP A: END USER & PAIN POINT`,
+        `End User / Champion: ` + (sa.endUser || `(not filled)`),
+        `Pain Point: ` + (sa.painPoint || `(not filled)`),
+        `Empathy Evidence: ` + (sa.evidence || `(not filled)`),
+        ``,
+        `SHORT ANSWER PREP B: ORDERED MAKE:ABLE STEPS`
+      ];
+      sa.steps.forEach(function (st, i) {
+        lines.push((i + 1) + `. ` + st.phase + ` — ` + (st.detail || `(add specific detail)`));
+      });
+      lines.push(``);
+      lines.push(`VERIFIED STUDY GUIDE SKILLS:`);
+      Object.keys(UNIT_CHECKLISTS).forEach(function (uKey) {
+        UNIT_CHECKLISTS[uKey].forEach(function (text, idx) {
+          const mark = appState.checkedSkills[uKey + `-` + idx] ? `[x]` : `[ ]`;
+          lines.push(mark + ` Unit ` + uKey + `: ` + text);
+        });
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `FET_Semester1_Study_Notes.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `FET_Semester1_Study_Notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      const msg = document.getElementById(`tracker-status-msg`);
+      if (msg) msg.textContent = `Downloaded FET_Semester1_Study_Notes.txt.`;
+    }
+
+    /* ============================================================
+       UNIT CHECKLISTS
+       ============================================================ */
+
+    function renderAllChecklists() {
+      Object.keys(UNIT_CHECKLISTS).forEach(function (uKey) {
+        const ul = document.getElementById(`checklist-unit-` + uKey);
+        if (!ul) return;
+        ul.innerHTML = ``;
+        UNIT_CHECKLISTS[uKey].forEach(function (skillText, idx) {
+          const id = uKey + `-` + idx;
+          const isChecked = Boolean(appState.checkedSkills[id]);
+          const li = document.createElement(`li`);
+          const label = document.createElement(`label`);
+          label.className = `check-item` + (isChecked ? ` is-done` : ``);
+
+          const cb = document.createElement(`input`);
+          cb.type = `checkbox`;
+          cb.checked = isChecked;
+          cb.onchange = function () {
+            toggleSkill(id);
+          };
+
+          const span = document.createElement(`span`);
+          span.textContent = `Be able to: ` + skillText;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          li.appendChild(label);
+          ul.appendChild(li);
+        });
+      });
+    }
+
+    function toggleSkill(skillId) {
+      appState.checkedSkills[skillId] = !appState.checkedSkills[skillId];
+      renderAllChecklists();
+      updateHeroTracker();
+      saveState();
+    }
+
+    /* ============================================================
+       UNIT 1: SAFETY SCENARIO CLASSIFIER
+       ============================================================ */
+
+    function loadSafetyScenario(val) {
+      currentSafetyIndex = parseInt(val, 10) || 0;
+      const box = document.getElementById(`safety-feedback`);
+      if (!box) return;
+      box.className = `feedback-box`;
+      box.textContent = `Select a control layer above to check your classification reasoning.`;
+    }
+
+    function checkSafetyChoice(choiceIdx) {
+      const item = SAFETY_SCENARIOS[currentSafetyIndex];
+      const box = document.getElementById(`safety-feedback`);
+      if (!item || !box) return;
+      const isRight = choiceIdx === item.correct;
+      box.className = `feedback-box ` + (isRight ? `feedback-box--pass` : `feedback-box--warn`);
+      const prefix = isRight ? `Correct — ` : `Not quite — `;
+      box.textContent = prefix + item.explanation;
+    }
+
+    /* ============================================================
+       UNIT 2: CRITERION VS CONSTRAINT & ITERATION LAB
+       ============================================================ */
+
+    function renderReqSorter() {
+      const container = document.getElementById(`req-sorter-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      REQ_ITEMS.forEach(function (item, idx) {
+        const chosen = appState.reqAnswers[idx];
+        const card = document.createElement(`div`);
+        card.className = `block--flat`;
+
+        const p = document.createElement(`p`);
+        p.style.marginBottom = `var(--space-sm)`;
+        p.style.fontWeight = `600`;
+        p.textContent = item.text;
+
+        const row = document.createElement(`div`);
+        row.className = `btn-row`;
+
+        const btnCrit = document.createElement(`button`);
+        btnCrit.type = `button`;
+        btnCrit.textContent = `Criterion`;
+        if (chosen === `criterion`) {
+          btnCrit.className = item.answer === `criterion` ? `option-btn is-selected-correct` : `option-btn is-selected-wrong`;
+        }
+        btnCrit.onclick = function () { answerReq(idx, `criterion`); };
+
+        const btnConst = document.createElement(`button`);
+        btnConst.type = `button`;
+        btnConst.textContent = `Constraint`;
+        if (chosen === `constraint`) {
+          btnConst.className = item.answer === `constraint` ? `option-btn is-selected-correct` : `option-btn is-selected-wrong`;
+        }
+        btnConst.onclick = function () { answerReq(idx, `constraint`); };
+
+        row.appendChild(btnCrit);
+        row.appendChild(btnConst);
+        card.appendChild(p);
+        card.appendChild(row);
+
+        if (chosen) {
+          const fb = document.createElement(`p`);
+          fb.className = `caption`;
+          fb.style.marginTop = `var(--space-xs)`;
+          fb.style.marginBottom = `0`;
+          fb.textContent = (chosen === item.answer ? `Correct: ` : `Re-check: `) + item.why;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function answerReq(idx, choice) {
+      appState.reqAnswers[idx] = choice;
+      renderReqSorter();
+      saveState();
+    }
+
+    function setIterationMode(mode) {
+      const btnMulti = document.getElementById(`iter-btn-multi`);
+      const btnSingle = document.getElementById(`iter-btn-single`);
+      const out = document.getElementById(`iteration-lab-output`);
+      if (!out) return;
+
+      if (btnMulti) btnMulti.className = mode === `multi` ? `btn--active` : ``;
+      if (btnSingle) btnSingle.className = mode === `single` ? `btn--active` : ``;
+
+      if (mode === `multi`) {
+        out.innerHTML = `
+          <span class="tag tag--error">Flawed Attribution</span>
+          <h4 style="margin-top: var(--space-sm);">V1 → V2: Changed Wheel Size + Gear Ratio + Chassis Weight</h4>
+          <p style="margin-top: var(--space-xs);">
+            <strong>Test Result:</strong> Speed improved from <span class="mono">1.2 m/s</span> to <span class="mono">1.6 m/s</span>.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Why Evidence Breaks:</strong> Even though V2 was faster, the team cannot tell whether the wheels helped, the gear helped, or one change actually hurt performance while another compensated for it. You cannot attribute the gain to any single change.
+          </p>
+        `;
+      } else {
+        out.innerHTML = `
+          <span class="tag tag--positive">Valid Engineering Evidence</span>
+          <h4 style="margin-top: var(--space-sm);">V1 → V2a: Changed Gear Ratio Only (Wheels &amp; Chassis Fixed)</h4>
+          <p style="margin-top: var(--space-xs);">
+            <strong>Test Result:</strong> Speed improved from <span class="mono">1.2 m/s</span> to <span class="mono">1.5 m/s</span>.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Why Evidence Holds:</strong> Because every other variable stayed constant, the team has clear evidence that the gear ratio change caused the improvement—making V3 decisions data-driven.
+          </p>
+        `;
+      }
+    }
+
+    /* ============================================================
+       UNIT 3: CONVERSION & STRUCTURAL EFFICIENCY
+       ============================================================ */
+
+    function renderConversionSteps(mmVal) {
+      const box = document.getElementById(`conv-steps-box`);
+      if (!box) return;
+      const safeMm = isNaN(mmVal) || mmVal < 0 ? 0 : mmVal;
+      const inches = safeMm / 25.4;
+      box.innerHTML = `
+        <div><strong>Step 1:</strong> Recall exact identity: 1 in = 25.4 mm</div>
+        <div><strong>Step 2:</strong> Set up cancellation: ` + safeMm.toFixed(1) + ` mm × (1 in / 25.4 mm)</div>
+        <div><strong>Step 3:</strong> Divide: ` + safeMm.toFixed(1) + ` ÷ 25.4 = <strong>` + inches.toFixed(2) + ` in</strong></div>
+      `;
+    }
+
+    function syncConvFromMm(val) {
+      const mm = parseFloat(val);
+      const inInput = document.getElementById(`conv-in-input`);
+      if (!isNaN(mm) && inInput) {
+        inInput.value = (mm / 25.4).toFixed(2);
+      }
+      renderConversionSteps(mm);
+    }
+
+    function syncConvFromIn(val) {
+      const inches = parseFloat(val);
+      const mmInput = document.getElementById(`conv-mm-input`);
+      if (!isNaN(inches) && mmInput) {
+        const mm = inches * 25.4;
+        mmInput.value = mm.toFixed(1);
+        renderConversionSteps(mm);
+      } else {
+        renderConversionSteps(0);
+      }
+    }
+
+    function loadConvPreset(mmVal) {
+      const mmInput = document.getElementById(`conv-mm-input`);
+      const inInput = document.getElementById(`conv-in-input`);
+      if (mmInput) mmInput.value = mmVal.toFixed(1);
+      if (inInput) inInput.value = (mmVal / 25.4).toFixed(2);
+      renderConversionSteps(mmVal);
+    }
+
+    function updateEfficiencyLab() {
+      const txLoadEl = document.getElementById(`tx-load`);
+      const txMassEl = document.getElementById(`tx-mass`);
+      const tyLoadEl = document.getElementById(`ty-load`);
+      const tyMassEl = document.getElementById(`ty-mass`);
+      if (!txLoadEl || !txMassEl || !tyLoadEl || !tyMassEl) return;
+
+      const txLoad = parseFloat(txLoadEl.value);
+      const txMass = parseFloat(txMassEl.value);
+      const tyLoad = parseFloat(tyLoadEl.value);
+      const tyMass = parseFloat(tyMassEl.value);
+
+      const txLoadLbl = document.getElementById(`tx-load-val`);
+      const txMassLbl = document.getElementById(`tx-mass-val`);
+      const tyLoadLbl = document.getElementById(`ty-load-val`);
+      const tyMassLbl = document.getElementById(`ty-mass-val`);
+      if (txLoadLbl) txLoadLbl.textContent = txLoad;
+      if (txMassLbl) txMassLbl.textContent = txMass;
+      if (tyLoadLbl) tyLoadLbl.textContent = tyLoad;
+      if (tyMassLbl) tyMassLbl.textContent = tyMass;
+
+      const effX = txLoad / txMass;
+      const effY = tyLoad / tyMass;
+      const maxEff = Math.max(effX, effY, 50);
+
+      const barsEl = document.getElementById(`efficiency-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.875rem;">
+              <span>Tower X: ` + txLoad + ` g ÷ ` + txMass + ` g</span>
+              <span class="mono">` + effX.toFixed(1) + ` g/g</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-blue" style="width:` + Math.min(100, (effX / maxEff) * 100).toFixed(1) + `%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.875rem;">
+              <span>Tower Y: ` + tyLoad + ` g ÷ ` + tyMass + ` g</span>
+              <span class="mono">` + effY.toFixed(1) + ` g/g</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-red" style="width:` + Math.min(100, (effY / maxEff) * 100).toFixed(1) + `%"></div></div>
+          </div>
+        `;
+      }
+
+      const verdictEl = document.getElementById(`efficiency-verdict`);
+      if (verdictEl) {
+        if (Math.abs(effX - effY) < 0.05) {
+          verdictEl.className = `feedback-box`;
+          verdictEl.textContent = `Both towers achieve equal structural efficiency (` + effX.toFixed(1) + ` g carried per gram of structure).`;
+        } else if (effX > effY) {
+          verdictEl.className = `feedback-box feedback-box--pass`;
+          verdictEl.textContent = `Tower X is more efficient (` + effX.toFixed(1) + ` g/g vs. ` + effY.toFixed(1) + ` g/g)—even if Tower Y held more total weight, Tower X carries more load per gram of material.`;
+        } else {
+          verdictEl.className = `feedback-box feedback-box--pass`;
+          verdictEl.textContent = `Tower Y is more efficient (` + effY.toFixed(1) + ` g/g vs. ` + effX.toFixed(1) + ` g/g), delivering higher load per gram of structure.`;
+        }
+      }
+    }
+
+    /* ============================================================
+       UNIT 4: TRUSS & TRIANGULATION LAB
+       ============================================================ */
+
+    function setTrussMode(mode) {
+      const btnRect = document.getElementById(`truss-btn-rect`);
+      const btnNon = document.getElementById(`truss-btn-non`);
+      const btnTri = document.getElementById(`truss-btn-tri`);
+      const svg = document.getElementById(`truss-svg`);
+      const cap = document.getElementById(`truss-caption`);
+      if (!svg || !cap) return;
+
+      if (btnRect) btnRect.className = mode === `rect` ? `btn--active` : ``;
+      if (btnNon) btnNon.className = mode === `non` ? `btn--active` : ``;
+      if (btnTri) btnTri.className = mode === `tri` ? `btn--active` : ``;
+
+      if (mode === `rect`) {
+        svg.innerHTML = `
+          <line x1="60" y1="190" x2="460" y2="190" stroke="var(--outline)" stroke-width="4" />
+          <polygon points="150,190 190,65 370,65 330,190" fill="none" stroke="var(--secondary)" stroke-width="7" stroke-linejoin="miter" />
+          <circle cx="150" cy="190" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="330" cy="190" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="190" cy="65" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="370" cy="65" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <line x1="190" y1="20" x2="190" y2="52" stroke="var(--outline)" stroke-width="4" />
+          <polygon points="183,46 197,46 190,57" fill="var(--outline)" />
+          <line x1="200" y1="35" x2="255" y2="35" stroke="var(--secondary)" stroke-width="4" />
+          <polygon points="250,28 250,42 263,35" fill="var(--secondary)" />
+          <text x="275" y="40" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">RACKING COLLAPSE</text>
+        `;
+        cap.className = `feedback-box feedback-box--warn`;
+        cap.textContent = `A pin-jointed rectangle has no triangles. Sideways or top loads make the corners rotate freely and collapse into a parallelogram.`;
+      } else if (mode === `non`) {
+        svg.innerHTML = `
+          <line x1="60" y1="190" x2="460" y2="190" stroke="var(--outline)" stroke-width="4" />
+          <polygon points="150,190 190,65 370,65 330,190" fill="none" stroke="var(--secondary)" stroke-width="7" />
+          <line x1="240" y1="190" x2="280" y2="65" stroke="var(--tertiary)" stroke-width="6" stroke-dasharray="8 4" />
+          <circle cx="150" cy="190" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="330" cy="190" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="190" cy="65" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="370" cy="65" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="240" cy="190" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="280" cy="65" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <text x="195" y="42" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">EXTRA BAR CLOSES NO TRIANGLE → STILL FOLDS</text>
+        `;
+        cap.className = `feedback-box feedback-box--warn`;
+        cap.textContent = `Notice the dashed middle bar splits the rectangle into two smaller parallelograms—zero triangles! It adds extra mass without adding structural stiffness.`;
+      } else {
+        svg.innerHTML = `
+          <line x1="60" y1="190" x2="460" y2="190" stroke="var(--outline)" stroke-width="4" />
+          <rect x="150" y="65" width="220" height="125" fill="none" stroke="var(--outline)" stroke-width="7" />
+          <line x1="150" y1="190" x2="370" y2="65" stroke="var(--tertiary)" stroke-width="8" />
+          <circle cx="150" cy="190" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="370" cy="190" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="150" cy="65" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <circle cx="370" cy="65" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <line x1="260" y1="18" x2="260" y2="52" stroke="var(--outline)" stroke-width="4" />
+          <polygon points="253,46 267,46 260,57" fill="var(--outline)" />
+          <text x="150" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">2 CLOSED TRIANGLES = RIGID TRUSS</text>
+          <text x="172" y="102" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="var(--tertiary)">TRIANGLE A</text>
+          <text x="275" y="168" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="var(--tertiary)">TRIANGLE B</text>
+        `;
+        cap.className = `feedback-box feedback-box--pass`;
+        cap.textContent = `Adding a corner-to-corner diagonal closes two rigid triangles. Forces travel along tension and compression paths straight to the supports without racking.`;
+      }
+    }
+
+    /* ============================================================
+       UNIT 5: ORTHOGRAPHIC VS ISOMETRIC SCHEMATIC
+       ============================================================ */
+
+    function setSketchMode(mode) {
+      const btnO = document.getElementById(`view-btn-ortho`);
+      const btnI = document.getElementById(`view-btn-iso`);
+      const svg = document.getElementById(`sketch-svg`);
+      const exp = document.getElementById(`sketch-explanation`);
+      if (!svg || !exp) return;
+
+      if (btnO) btnO.className = mode === `ortho` ? `btn--active` : ``;
+      if (btnI) btnI.className = mode === `iso` ? `btn--active` : ``;
+
+      if (mode === `ortho`) {
+        svg.innerHTML = `
+          <!-- Top View -->
+          <text x="55" y="25" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">TOP VIEW</text>
+          <rect x="55" y="36" width="120" height="60" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <line x1="115" y1="36" x2="115" y2="96" stroke="var(--outline)" stroke-width="3" />
+          <!-- Projection guides -->
+          <line x1="55" y1="96" x2="55" y2="136" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+          <line x1="115" y1="96" x2="115" y2="136" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+          <line x1="175" y1="96" x2="175" y2="136" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+          <!-- Front View -->
+          <text x="55" y="126" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">FRONT VIEW</text>
+          <polygon points="55,136 115,136 115,176 175,176 175,216 55,216" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3" />
+          <!-- Horizontal projection guides -->
+          <line x1="175" y1="136" x2="290" y2="136" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+          <line x1="175" y1="176" x2="290" y2="176" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+          <line x1="175" y1="216" x2="290" y2="216" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="4 4" />
+          <!-- Right Side View -->
+          <text x="290" y="126" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">RIGHT SIDE VIEW</text>
+          <rect x="290" y="136" width="60" height="80" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+          <line x1="290" y1="176" x2="350" y2="176" stroke="var(--outline)" stroke-width="3" />
+        `;
+        exp.innerHTML = `
+          <strong>Standard Orthographic Projection:</strong> Shows three flat 2D views—<strong>Top, Front, and Right Side</strong>—aligned along horizontal and vertical projection guides so dimensions stay true.
+        `;
+      } else {
+        svg.innerHTML = `
+          <!-- Baseline & 30 deg angle markers -->
+          <line x1="110" y1="215" x2="430" y2="215" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" />
+          <!-- Isometric L-Block -->
+          <!-- Left front face -->
+          <polygon points="270,215 166,155 166,75 218,105 218,145 270,175" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3" />
+          <!-- Right side face -->
+          <polygon points="270,215 374,155 374,115 270,175" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+          <!-- Upper step top -->
+          <polygon points="166,75 270,15 322,45 218,105" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <!-- Upper step side -->
+          <polygon points="218,105 322,45 322,85 218,145" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+          <!-- Lower step top -->
+          <polygon points="218,145 322,85 374,115 270,175" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <!-- Labels -->
+          <line x1="270" y1="215" x2="270" y2="175" stroke="var(--tertiary)" stroke-width="4" />
+          <text x="115" y="238" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="var(--on-surface)">30° LEFT HORIZONTAL</text>
+          <text x="315" y="238" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="var(--on-surface)">30° RIGHT HORIZONTAL</text>
+          <text x="390" y="95" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" fill="var(--tertiary)">VERTICALS STAY 90°</text>
+        `;
+        exp.innerHTML = `
+          <strong>Isometric Drawing Geometry:</strong> Horizontal width and depth edges are drawn at <strong>30 degrees</strong> up from a horizontal baseline—while <strong>all vertical lines remain strictly vertical (90°)</strong>.
+        `;
+      }
+    }
+
+    /* ============================================================
+       UNIT 6: PIPELINE & SLICER SIMULATOR
+       ============================================================ */
+
+    function setPipelineStep(idx) {
+      for (let i = 0; i < PIPELINE_STEPS.length; i++) {
+        const b = document.getElementById(`pipe-btn-` + i);
+        if (b) b.className = i === idx ? `btn--active` : ``;
+      }
+      const box = document.getElementById(`pipeline-detail`);
+      const step = PIPELINE_STEPS[idx];
+      if (!box || !step) return;
+      box.innerHTML = `<strong>` + step.title + `</strong><p style="margin-top: var(--space-xs); margin-bottom: 0;">` + step.body + `</p>`;
+    }
+
+    function updateSlicerLab() {
+      const infillEl = document.getElementById(`slicer-infill`);
+      const layerEl = document.getElementById(`slicer-layer`);
+      const infillValEl = document.getElementById(`slicer-infill-val`);
+      const layerValEl = document.getElementById(`slicer-layer-val`);
+      const metricsEl = document.getElementById(`slicer-metrics`);
+      const expEl = document.getElementById(`slicer-explanation`);
+      const svg = document.getElementById(`slicer-svg`);
+      if (!infillEl || !layerEl || !svg) return;
+
+      const infill = parseInt(infillEl.value, 10);
+      const layer = parseFloat(layerEl.value);
+
+      if (infillValEl) infillValEl.textContent = infill + `%`;
+      if (layerValEl) layerValEl.textContent = layer.toFixed(2) + ` mm`;
+
+      const numLayers = Math.round(20 / layer);
+      const strengthLabel = infill >= 50 ? `High` : (infill >= 30 ? `Medium` : `Light`);
+      const smoothLabel = layer <= 0.15 ? `Very Smooth` : (layer <= 0.22 ? `Standard` : `Visible Steps`);
+      const relTime = Math.round((20 / layer) * (0.45 + infill / 100));
+
+      if (metricsEl) {
+        metricsEl.innerHTML = `
+          <div>
+            <span class="figure-label">Strength &amp; Weight</span>
+            <span class="figure-value" style="font-size:1.5rem;">` + strengthLabel + `</span>
+          </div>
+          <div>
+            <span class="figure-label">Surface Finish</span>
+            <span class="figure-value" style="font-size:1.5rem;">` + smoothLabel + `</span>
+          </div>
+          <div>
+            <span class="figure-label">Relative Print Time</span>
+            <span class="figure-value" style="font-size:1.5rem;">` + relTime + ` min</span>
+            <span class="caption">` + numLayers + ` layers per 20 mm</span>
+          </div>
+        `;
+      }
+
+      if (expEl) {
+        expEl.textContent = `At ` + infill + `% infill and ` + layer.toFixed(2) + ` mm layers (` + numLayers + ` layers for a 20 mm tall part), raising infill boosts strength, weight, and print time, while lowering layer height makes surfaces smoother at the cost of extra layers and longer print time.`;
+      }
+
+      // Draw dynamic SVG cross-section: outer shell + infill grid + horizontal layer lines
+      let gridLines = ``;
+      const stepPx = Math.max(10, Math.round(52 - (infill * 0.5)));
+      for (let x = 40; x < 240; x += stepPx) {
+        gridLines += `<line x1="` + x + `" y1="40" x2="` + x + `" y2="240" stroke="var(--tertiary)" stroke-width="2" />`;
+      }
+      for (let y = 40; y < 240; y += stepPx) {
+        gridLines += `<line x1="40" y1="` + y + `" x2="240" y2="` + y + `" stroke="var(--tertiary)" stroke-width="2" />`;
+      }
+      let layerLines = ``;
+      const layerPx = Math.max(4, Math.round(layer * 48));
+      for (let ly = 40; ly < 240; ly += layerPx) {
+        layerLines += `<line x1="26" y1="` + ly + `" x2="36" y2="` + ly + `" stroke="var(--secondary)" stroke-width="2" />`;
+      }
+
+      svg.innerHTML = `
+        <rect x="40" y="40" width="200" height="200" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="8" />
+        ` + gridLines + `
+        ` + layerLines + `
+        <text x="40" y="264" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="var(--on-surface)">WALLS + ` + infill + `% INFILL GRID | ` + layer.toFixed(2) + `mm LAYERS</text>
+      `;
+    }
+
+    /* ============================================================
+       UNIT 7: FUSION PROFILE & CAD TOOLS
+       ============================================================ */
+
+    function setProfileMode(mode) {
+      const btnO = document.getElementById(`prof-btn-open`);
+      const btnC = document.getElementById(`prof-btn-closed`);
+      const svg = document.getElementById(`profile-svg`);
+      const cap = document.getElementById(`profile-caption`);
+      if (!svg || !cap) return;
+
+      if (btnO) btnO.className = mode === `open` ? `btn--active` : ``;
+      if (btnC) btnC.className = mode === `closed` ? `btn--active` : ``;
+
+      if (mode === `open`) {
+        svg.innerHTML = `
+          <polyline points="70,140 70,40 290,40 290,140 120,140" fill="none" stroke="var(--outline)" stroke-width="4" />
+          <!-- White dot endpoints indicating open gap -->
+          <circle cx="70" cy="140" r="7" fill="var(--background)" stroke="var(--secondary)" stroke-width="3" />
+          <circle cx="120" cy="140" r="7" fill="var(--background)" stroke="var(--secondary)" stroke-width="3" />
+          <text x="85" y="166" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="var(--on-surface)">WHITE DOTS = UNJOINED GAP (NO SOLID)</text>
+        `;
+        cap.textContent = `An open profile looks nearly done from afar, but white endpoint dots reveal a gap. Without full enclosure, Fusion will not highlight or extrude a 3D solid.`;
+      } else {
+        svg.innerHTML = `
+          <rect x="70" y="40" width="220" height="100" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="4" />
+          <circle cx="70" cy="140" r="5" fill="var(--outline)" />
+          <circle cx="70" cy="40" r="5" fill="var(--outline)" />
+          <circle cx="290" cy="40" r="5" fill="var(--outline)" />
+          <circle cx="290" cy="140" r="5" fill="var(--outline)" />
+          <text x="108" y="96" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="var(--on-surface)">SHADED ENCLOSED PROFILE</text>
+        `;
+        cap.textContent = `All endpoints connect cleanly, shading the interior profile so Extrude or Revolve can build a valid 3D Body.`;
+      }
+    }
+
+    function setCadTool(tool) {
+      const btnE = document.getElementById(`cad-btn-extrude`);
+      const btnR = document.getElementById(`cad-btn-revolve`);
+      const svg = document.getElementById(`cadtool-svg`);
+      const cap = document.getElementById(`cadtool-caption`);
+      if (!svg || !cap) return;
+
+      if (btnE) btnE.className = tool === `extrude` ? `btn--active` : ``;
+      if (btnR) btnR.className = tool === `revolve` ? `btn--active` : ``;
+
+      if (tool === `extrude`) {
+        svg.innerHTML = `
+          <rect x="60" y="55" width="70" height="70" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <polygon points="130,55 240,30 240,100 130,125" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3" />
+          <polygon points="60,55 170,30 240,30 130,55" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+          <line x1="185" y1="82" x2="290" y2="58" stroke="var(--tertiary)" stroke-width="4" />
+          <polygon points="282,53 285,66 298,56" fill="var(--tertiary)" />
+          <text x="60" y="152" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="var(--on-surface)">LINEAR PUSH ALONG A STRAIGHT PATH</text>
+        `;
+        cap.innerHTML = `<strong>Extrude:</strong> Pushes a 2D enclosed profile outward along a straight line to create prisms, plates, and brackets.`;
+      } else {
+        svg.innerHTML = `
+          <line x1="150" y1="20" x2="150" y2="145" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="6 4" />
+          <rect x="175" y="45" width="45" height="75" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3" />
+          <ellipse cx="150" cy="45" rx="70" ry="14" fill="none" stroke="var(--tertiary)" stroke-width="3" />
+          <ellipse cx="150" cy="120" rx="70" ry="14" fill="none" stroke="var(--tertiary)" stroke-width="3" />
+          <text x="72" y="158" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="var(--on-surface)">360° ROTATION AROUND CENTER AXIS</text>
+        `;
+        cap.innerHTML = `<strong>Revolve:</strong> Rotates a 2D enclosed profile around a centerline axis to create cylindrical, turned, or symmetrical solids (wheels, jars, handles).`;
+      }
+    }
+
+    /* ============================================================
+       UNIT 8: ASSUMPTION VS EVIDENCE SORTER
+       ============================================================ */
+
+    function renderEmpathySorter() {
+      const container = document.getElementById(`empathy-sorter-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      EMPATHY_ITEMS.forEach(function (item, idx) {
+        const chosen = appState.empathyAnswers[idx];
+        const card = document.createElement(`div`);
+        card.className = `block--flat`;
+
+        const p = document.createElement(`p`);
+        p.style.marginBottom = `var(--space-sm)`;
+        p.textContent = item.text;
+
+        const row = document.createElement(`div`);
+        row.className = `btn-row`;
+
+        const btnEv = document.createElement(`button`);
+        btnEv.type = `button`;
+        btnEv.textContent = `Evidence`;
+        if (chosen === `evidence`) {
+          btnEv.className = item.answer === `evidence` ? `option-btn is-selected-correct` : `option-btn is-selected-wrong`;
+        }
+        btnEv.onclick = function () { answerEmpathy(idx, `evidence`); };
+
+        const btnAs = document.createElement(`button`);
+        btnAs.type = `button`;
+        btnAs.textContent = `Assumption`;
+        if (chosen === `assumption`) {
+          btnAs.className = item.answer === `assumption` ? `option-btn is-selected-correct` : `option-btn is-selected-wrong`;
+        }
+        btnAs.onclick = function () { answerEmpathy(idx, `assumption`); };
+
+        row.appendChild(btnEv);
+        row.appendChild(btnAs);
+        card.appendChild(p);
+        card.appendChild(row);
+
+        if (chosen) {
+          const fb = document.createElement(`p`);
+          fb.className = `caption`;
+          fb.style.marginTop = `var(--space-xs)`;
+          fb.style.marginBottom = `0`;
+          fb.textContent = (chosen === item.answer ? `Correct: ` : `Re-check: `) + item.why;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function answerEmpathy(idx, choice) {
+      appState.empathyAnswers[idx] = choice;
+      renderEmpathySorter();
+      saveState();
+    }
+
+    /* ============================================================
+       SECTION 9: EASILY CONFUSED PAIRS
+       ============================================================ */
+
+    function renderConfusedPairs() {
+      const grid = document.getElementById(`confused-pairs-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      CONFUSED_PAIRS.forEach(function (pair) {
+        const revealed = Boolean(appState.confusedRevealed[pair.id]);
+        const card = document.createElement(`div`);
+        card.className = `block` + (revealed ? ` block--yellow` : ``);
+
+        const title = document.createElement(`h3`);
+        title.textContent = pair.a + ` vs. ` + pair.b;
+        card.appendChild(title);
+
+        if (revealed) {
+          const p = document.createElement(`p`);
+          p.textContent = pair.diff;
+          card.appendChild(p);
+        } else {
+          const prompt = document.createElement(`p`);
+          prompt.className = `caption`;
+          prompt.textContent = `Say the difference out loud first, then click to verify.`;
+          card.appendChild(prompt);
+        }
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.textContent = revealed ? `Hide Distinction` : `Reveal Distinction`;
+        btn.onclick = function () { toggleConfusedPair(pair.id); };
+        card.appendChild(btn);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleConfusedPair(pairId) {
+      appState.confusedRevealed[pairId] = !appState.confusedRevealed[pairId];
+      renderConfusedPairs();
+      saveState();
+    }
+
+    /* ============================================================
+       SECTION 10: SHORT ANSWER PREP WORKSHOP
+       ============================================================ */
+
+    function renderShortAnswerPrep() {
+      const sa = appState.shortAnswerPrep;
+      const euInput = document.getElementById(`sa-end-user`);
+      const ppInput = document.getElementById(`sa-pain-point`);
+      const evInput = document.getElementById(`sa-evidence`);
+      if (euInput) euInput.value = sa.endUser || ``;
+      if (ppInput) ppInput.value = sa.painPoint || ``;
+      if (evInput) evInput.value = sa.evidence || ``;
+
+      const stepsBox = document.getElementById(`sa-steps-container`);
+      if (stepsBox) {
+        stepsBox.innerHTML = ``;
+        sa.steps.forEach(function (step, idx) {
+          const wrap = document.createElement(`div`);
+          wrap.className = `field-group`;
+
+          const lbl = document.createElement(`label`);
+          lbl.className = `field-label`;
+          lbl.setAttribute(`for`, `sa-step-` + idx);
+          lbl.textContent = `Step ` + (idx + 1) + `: ` + step.phase;
+
+          const inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.id = `sa-step-` + idx;
+          inp.value = step.detail || ``;
+          inp.placeholder = `Add one specific detail (who, what, when, or test result)`;
+          inp.oninput = function () {
+            appState.shortAnswerPrep.steps[idx].detail = inp.value;
+            evaluateShortAnswerRubrics();
+            saveState();
+          };
+
+          wrap.appendChild(lbl);
+          wrap.appendChild(inp);
+          stepsBox.appendChild(wrap);
+        });
+      }
+
+      evaluateShortAnswerRubrics();
+    }
+
+    function saveShortAnswerPrep() {
+      const euInput = document.getElementById(`sa-end-user`);
+      const ppInput = document.getElementById(`sa-pain-point`);
+      const evInput = document.getElementById(`sa-evidence`);
+
+      appState.shortAnswerPrep.endUser = euInput ? euInput.value : ``;
+      appState.shortAnswerPrep.painPoint = ppInput ? ppInput.value : ``;
+      appState.shortAnswerPrep.evidence = evInput ? evInput.value : ``;
+
+      evaluateShortAnswerRubrics();
+      saveState();
+    }
+
+    function wordCount(t) {
+      return (t.trim().match(/\S+/g) || []).length;
+    }
+
+    function hasAny(t, words) {
+      const low = t.toLowerCase();
+      return words.some(function (w) { return low.indexOf(w) !== -1; });
+    }
+
+    function hasSpecific(t) {
+      // a number, a quote, or a capitalized name/word after the first word
+      return /\d/.test(t) || /["“”']/.test(t) || /\s[A-Z][a-z]+/.test(t);
+    }
+
+    const EVIDENCE_WORDS = [`interview`, `observ`, `watched`, `saw `, `told us`, `said`, `asked`, `photo`, `log`, `simulat`, `survey`, `measured`, `recorded`, `research`, `video`, `noticed`];
+    const ASSUMPTION_WORDS = [`i think`, `we think`, `probably`, `i bet`, `maybe`, `might like`, `would like`, `would want`, `i guess`];
+    const STRUGGLE_WORDS = [`hard`, `difficult`, `can't`, `cannot`, `can not`, `unable`, `struggle`, `trouble`, `pain`, `hurt`, `ache`, `drop`, `slip`, `spill`, `frustrat`, `embarrass`, `afraid`, `worr`, `tired`, `weak`, `takes`, `wait`, `help`, `reach`, `grip`, `miss`, `forget`];
+    const VAGUE_USER = /^(an?\s+|the\s+|some\s+)?(old|older|elderly|disabled|handicapped|young|sick)?\s*(person|man|woman|lady|guy|kid|child|people|someone|somebody|user|grandma|grandpa|teacher|student)s?$/i;
+
+    const STEP_PHASE_WORDS = [
+      [`team`, `role`, `end user`, `champion`, `chose`, `picked`, `formed`, `consent`, `plan`, `strategy`],
+      [`interview`, `observ`, `watched`, `asked`, `simulat`, `research`, `photo`, `log`, `consent`, `empathy`, `insight`, `survey`, `visited`, `met`],
+      [`how might we`, `hmw`, `criteria`, `criterion`, `constraint`, `idea`, `brainstorm`, `sketch`, `critique`, `chose`, `picked`, `problem statement`, `define`, `framing`],
+      [`mock-up`, `mockup`, `mock up`, `prototype`, `print`, `model`, `v1`, `v2`, `version`, `test`, `iterat`, `cardboard`, `fusion`, `cad`, `built`, `build`]
+    ];
+    const STEP_PHASE_HINTS = [
+      `forming the team, roles, choosing the end user or Champion, or consent`,
+      `an interview, observation, simulation, or research`,
+      `a How Might We question, criteria, ideas, sketches, or a critique`,
+      `a mock-up, model, prototype, print, test, or iteration`
+    ];
+
+    function renderCheckBox(box, cls, heading, items, note) {
+      box.className = `feedback-box ` + cls;
+      box.innerHTML = ``;
+      const h = document.createElement(`strong`);
+      h.textContent = heading;
+      box.appendChild(h);
+      if (items && items.length) {
+        const ul = document.createElement(`ul`);
+        ul.className = `check-list`;
+        items.forEach(function (it) {
+          const li = document.createElement(`li`);
+          const mark = document.createElement(`span`);
+          mark.className = it.ok ? `ok` : `no`;
+          mark.textContent = it.ok ? `✓` : `✗`;
+          const txt = document.createElement(`span`);
+          txt.textContent = it.text;
+          li.appendChild(mark);
+          li.appendChild(txt);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      const n = document.createElement(`p`);
+      n.className = `caption`;
+      n.style.margin = `var(--space-sm) 0 0`;
+      n.textContent = note;
+      box.appendChild(n);
+    }
+
+    const CHECK_NOTE = `This checker looks for the parts the rubric requires. It cannot tell whether your answer is true; your teacher scores it against your team's Make:able workbook.`;
+
+    function evaluateShortAnswerRubrics() {
+      const sa = appState.shortAnswerPrep;
+
+      // ---------- Question 24 ----------
+      const q24Box = document.getElementById(`sa-q24-rubric`);
+      if (q24Box) {
+        const eu = (sa.endUser || ``).trim();
+        const pp = (sa.painPoint || ``).trim();
+        const ev = (sa.evidence || ``).trim();
+
+        if (!eu && !pp && !ev) {
+          renderCheckBox(q24Box, ``, `Answer Checker: fill in all three boxes to check your answer.`, [], CHECK_NOTE);
+        } else {
+          const isChampion = /champion/i.test(eu);
+          const userNamed = eu.length > 0;
+          const userDetailed = isChampion || (wordCount(eu) >= 3 && !VAGUE_USER.test(eu));
+          const painNamed = wordCount(pp) >= 3;
+          const painSpecific = wordCount(pp) >= 8 && hasAny(pp, STRUGGLE_WORDS) && !/\b(things|stuff|everything|a lot)\b/i.test(pp);
+          const evMethod = hasAny(ev, EVIDENCE_WORDS);
+          const evSpecific = hasSpecific(ev) || wordCount(ev) >= 12;
+          const evNoGuess = !hasAny(ev + ` ` + pp, ASSUMPTION_WORDS);
+
+          const items = [
+            { ok: userNamed, text: `Names an end user.` },
+            { ok: userDetailed, text: isChampion ? `Names the Make:able Champion.` : `Gives useful detail about the end user (who they are, age, situation), not just "an old person." Or names your Make:able Champion.` },
+            { ok: painNamed, text: `States a problem.` },
+            { ok: painSpecific, text: `Describes a specific daily struggle in a full sentence (what is hard and when), not just a product or "trouble with things."` },
+            { ok: evMethod, text: `Says how you learned it (interview, observation, photo log, simulation, or research).` },
+            { ok: evSpecific, text: `Includes a specific detail from that empathy work (something they said, a number, what you saw).` },
+            { ok: evNoGuess, text: `Uses evidence, not guesses ("I think," "probably," "would like").` }
+          ];
+          const allOk = items.every(function (it) { return it.ok; });
+          if (allOk) {
+            renderCheckBox(q24Box, `feedback-box--pass`, `Looks like a 1-point answer if it matches your workbook.`, items, CHECK_NOTE);
+          } else if (userNamed && painNamed) {
+            renderCheckBox(q24Box, `feedback-box--half`, `Looks like ½ point right now. Fix the items marked ✗.`, items, CHECK_NOTE);
+          } else {
+            renderCheckBox(q24Box, `feedback-box--warn`, `Looks like 0 points right now: you need both an end user and a problem.`, items, CHECK_NOTE);
+          }
+        }
+      }
+
+      // ---------- Question 25 ----------
+      const q25Box = document.getElementById(`sa-q25-rubric`);
+      if (q25Box) {
+        let realCount = 0;
+        let fullCount = 0;
+        const items = [];
+        let anyFilled = false;
+
+        sa.steps.forEach(function (st, i) {
+          const d = (st.detail || ``).trim();
+          if (d) anyFilled = true;
+          const filled = wordCount(d) >= 4;
+          const phaseOk = filled && hasAny(d, STEP_PHASE_WORDS[i]);
+          const specific = filled && hasSpecific(d);
+          if (phaseOk) realCount += 1;
+          if (phaseOk && specific) fullCount += 1;
+
+          let text;
+          if (!filled) {
+            text = `Step ` + (i + 1) + `: write what your team did (at least a short sentence).`;
+          } else if (!phaseOk) {
+            text = `Step ` + (i + 1) + `: doesn't clearly name a step for this stage. Mention ` + STEP_PHASE_HINTS[i] + `.`;
+          } else if (!specific) {
+            text = `Step ` + (i + 1) + `: real step, but add a specific detail: a name, date, number, quote, or test result.`;
+          } else {
+            text = `Step ` + (i + 1) + `: real step with a specific detail.`;
+          }
+          items.push({ ok: phaseOk && specific, text: text });
+        });
+
+        if (!anyFilled) {
+          renderCheckBox(q25Box, ``, `Answer Checker: describe each of the 4 steps to check your answer.`, [], CHECK_NOTE);
+        } else if (fullCount === 4) {
+          renderCheckBox(q25Box, `feedback-box--pass`, `Looks like a 1-point answer if it matches your workbook. On the exam, write the steps in this order.`, items, CHECK_NOTE);
+        } else if (realCount >= 2) {
+          renderCheckBox(q25Box, `feedback-box--half`, `Looks like ½ point right now (` + fullCount + ` of 4 steps complete). Fix the items marked ✗.`, items, CHECK_NOTE);
+        } else {
+          renderCheckBox(q25Box, `feedback-box--warn`, `Looks like 0 points right now: fewer than two real Make:able steps.`, items, CHECK_NOTE);
+        }
+      }
+    }
+
+    /* ============================================================
+       SECTION 11: CONCEPT READINESS CHECK
+       ============================================================ */
+
+    function renderReadinessQuiz() {
+      const container = document.getElementById(`readiness-quiz-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      READINESS_QUESTIONS.forEach(function (q, qIdx) {
+        const chosen = appState.quizAnswers[q.id];
+        const card = document.createElement(`div`);
+        card.className = `block block--paper`;
+
+        const tag = document.createElement(`span`);
+        tag.className = `tag tag--yellow`;
+        tag.textContent = `Check ` + (qIdx + 1) + ` · ` + q.unit;
+        card.appendChild(tag);
+
+        const stem = document.createElement(`h3`);
+        stem.style.marginTop = `var(--space-sm)`;
+        stem.textContent = q.stem;
+        card.appendChild(stem);
+
+        const optList = document.createElement(`div`);
+        optList.className = `option-list`;
+
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          if (chosen === optIdx) {
+            btn.className += optIdx === q.correct ? ` is-selected-correct` : ` is-selected-wrong`;
+          }
+          btn.textContent = String.fromCharCode(65 + optIdx) + `) ` + optText;
+          btn.onclick = function () { answerReadiness(q.id, optIdx); };
+          optList.appendChild(btn);
+        });
+
+        card.appendChild(optList);
+
+        if (typeof chosen === `number`) {
+          const fb = document.createElement(`div`);
+          const isRight = chosen === q.correct;
+          fb.className = `feedback-box ` + (isRight ? `feedback-box--pass` : `feedback-box--warn`);
+          fb.textContent = (isRight ? `Verified: ` : `Try again — `) + q.rationale;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function answerReadiness(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderReadinessQuiz();
+      updateHeroTracker();
+      saveState();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
